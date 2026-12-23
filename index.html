@@ -283,7 +283,7 @@ body[data-program="egypt"] #swipeHint{background:rgba(255,251,240,.8);color:#245
     </div>
     <button type="button" id="soundBtn" class="sound-btn" aria-pressed="false">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span id="soundLabel" class="sound-label">تكبيرات العيد الجماعية تشتغل مع أول لمسة — اضغط تسمعها اسي</span>
+      <span id="soundLabel" class="sound-label">تكبيرات العيد الجماعية تجيك مع أول تمريرة أو لمسة — أو اضغط اسي</span>
     </button>
   </div>
 
@@ -922,7 +922,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   var viewport=document.getElementById("viewport");
   viewport.addEventListener("pointerdown", function(e){
     drag={x0:e.clientX, y0:e.clientY, dx:0, horiz:false, id:e.pointerId};
-    maybeStartAudio();
+    maybeStartAudio(e);
   });
   viewport.addEventListener("pointermove", function(e){
     if(!drag || e.pointerId!==drag.id) return;
@@ -1041,27 +1041,31 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     render();
   });
 
-  /* ---- takbeer audio: autoplay attempt, first-touch start, mute, pause off-hajj ---- */
+  /* ---- takbeer audio: first touch / scroll / swipe in hajj starts it at once;
+         arriving in hajj by swipe starts it too; the mute button is always respected;
+         it pauses outside hajj and resumes on return unless muted ---- */
   var audio=document.getElementById("takbeer");
   var soundBtn=document.getElementById("soundBtn");
   var soundLabel=document.getElementById("soundLabel");
   var muted=false, audioWanted=true, fadeTimer=null;
+  var audioUnlocked=false, playPending=false, lastScrollTry=0;
   audio.volume=0;
   function setSoundUI(){
     var playing=!audio.paused && !muted;
     var txt = muted ? "التكبيرات ساكتة اسي — اضغط ترجع تسمعها"
       : playing ? "تكبيرات العيد الجماعية شغالة… اضغط لو عايز تسكّتها"
-      : "تكبيرات العيد الجماعية تشتغل مع أول لمسة — اضغط تسمعها اسي";
+      : "تكبيرات العيد الجماعية تجيك مع أول تمريرة أو لمسة — أو اضغط اسي";
     document.querySelectorAll(".sound-btn").forEach(function(b){
       b.classList.toggle("playing", playing);
       b.setAttribute("aria-pressed", playing?"true":"false");
       var l=b.querySelector(".sound-label"); if(l) l.textContent=txt;
     });
   }
-  function fadeTo(target, done){
+  function fadeTo(target, done, step){
     clearInterval(fadeTimer);
+    step=step||0.06;
     fadeTimer=setInterval(function(){
-      var v=audio.volume, step=0.045;
+      var v=audio.volume;
       if(Math.abs(v-target)<=step){
         audio.volume=target; clearInterval(fadeTimer);
         if(done)done();
@@ -1071,17 +1075,52 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     },50);
   }
   function playTakbeer(){
-    if(muted || progOf(k)!=="hajj") return;
-    var p=audio.play();
-    if(p && p.catch) p.catch(function(){ setSoundUI(); });
-    fadeTo(0.85, setSoundUI);
+    if(muted || !audioWanted || progOf(k)!=="hajj") return;
+    var p=null;
+    try{ p=audio.play(); }catch(e){}
+    if(p && p.then){
+      playPending=true;
+      p.then(function(){ playPending=false; audioUnlocked=true; setSoundUI(); },
+             function(){ playPending=false; setSoundUI(); });
+    }
+    fadeTo(0.85, setSoundUI, 0.14); /* quick, gentle rise: heard right away */
     setSoundUI();
   }
   function stopTakbeer(){
     fadeTo(0, function(){ audio.pause(); setSoundUI(); });
   }
-  function maybeStartAudio(){
-    if(audioWanted && !muted && progOf(k)==="hajj" && audio.paused) playTakbeer();
+  /* A first gesture in another program silently unlocks the audio element
+     (volume 0, paused again at once), so swiping into hajj can start the
+     takbeer the moment the visitor arrives, with that same swipe. */
+  function unlockAudio(){
+    if(muted || !audioWanted || audioUnlocked || playPending || !audio.paused) return;
+    audio.volume=0;
+    var p=null;
+    try{ p=audio.play(); }catch(e){ return; }
+    if(p && p.then){
+      playPending=true;
+      p.then(function(){
+        playPending=false; audioUnlocked=true;
+        if(muted || progOf(k)!=="hajj"){ audio.pause(); setSoundUI(); }
+        else playTakbeer();
+      }, function(){ playPending=false; });
+    }
+  }
+  /* Any first touch counts: tap, swipe start/end, click, key.
+     Taps on the sound button itself are left to its own toggle. */
+  function maybeStartAudio(e){
+    if(e && e.target && e.target.closest && e.target.closest(".sound-btn")) return;
+    if(muted || !audioWanted) return;
+    if(progOf(k)==="hajj"){ if(audio.paused) playTakbeer(); }
+    else unlockAudio();
+  }
+  /* Scrolling inside hajj (panel scroll, wheel, drag-move) also starts it. */
+  function scrollStartAudio(){
+    if(muted || !audioWanted || progOf(k)!=="hajj" || !audio.paused) return;
+    var now=Date.now();
+    if(now-lastScrollTry<900) return;
+    lastScrollTry=now;
+    playTakbeer();
   }
   function onProgramChange(prog){
     if(prog==="hajj"){ if(audioWanted && !muted) playTakbeer(); }
@@ -1099,9 +1138,15 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
       setSoundUI();
     });
   });
-  ["pointerdown","touchstart","keydown"].forEach(function(ev){
+  ["pointerdown","touchstart","touchend","pointerup","click","keydown"].forEach(function(ev){
     document.addEventListener(ev, maybeStartAudio, {passive:true});
   });
+  document.addEventListener("scroll", scrollStartAudio, {passive:true, capture:true});
+  document.addEventListener("wheel", scrollStartAudio, {passive:true});
+  document.addEventListener("touchmove", scrollStartAudio, {passive:true});
+  document.addEventListener("pointermove", function(e){
+    if(e.buttons) scrollStartAudio();
+  }, {passive:true});
 
   /* init */
   track.classList.remove("anim");
