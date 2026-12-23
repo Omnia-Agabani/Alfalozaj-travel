@@ -9,6 +9,8 @@
 <title>وكالة الفالوذج للسفر والسياحة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -130,6 +132,47 @@ body[data-program="egypt"] #swipeHint{background:rgba(255,251,240,.8);color:#245
   #swipeHint{font-size:.78rem;padding:4px 12px}
 }
 
+/* ============ small kaaba button on the side (hajj talbiyah) ============ */
+#kaabaBtn{
+  position:fixed;left:14px;top:46%;transform:translateY(-50%);z-index:65;
+  width:58px;min-height:70px;padding:9px 4px 7px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:rgba(5,13,24,.74);border:1px solid rgba(240,212,138,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);color:#f3e9d2;
+  transition:opacity .35s,transform .35s,border-color .35s,box-shadow .35s;
+}
+body:not([data-program="hajj"]) #kaabaBtn{opacity:0;pointer-events:none;transform:translate(-12px,-50%)}
+#kaabaBtn:hover{transform:translateY(-50%) scale(1.06);border-color:rgba(240,212,138,.9)}
+#kaabaBtn:active{transform:translateY(-50%) scale(.96)}
+#kaabaBtn:focus-visible{outline:2px solid #f0d48a;outline-offset:3px}
+#kaabaBtn .cube{position:relative;width:33px;height:33px;border-radius:5px;flex:none;
+  background:linear-gradient(160deg,#34343a,#0a0a0c 72%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.6);transition:.3s}
+#kaabaBtn .cube::before{content:"";position:absolute;top:7px;right:0;left:0;height:6px;
+  background:linear-gradient(90deg,#a97e2f,#f0d48a,#a97e2f)}
+#kaabaBtn .cube::after{content:"";position:absolute;bottom:0;right:50%;transform:translateX(50%);
+  width:7px;height:12px;border-radius:2px 2px 0 0;
+  background:linear-gradient(180deg,#f0d48a,#a97e2f)}
+#kaabaBtn .k-status{display:flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:.64rem;font-weight:700;line-height:1.25;color:#f3e9d2}
+#kaabaBtn .k-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#f0d48a;
+  box-shadow:0 0 8px rgba(240,212,138,.9)}
+#kaabaBtn.playing{border-color:#f0d48a;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 22px rgba(212,175,95,.45)}
+#kaabaBtn.playing .k-dot{background:#35d07f;box-shadow:0 0 10px rgba(53,208,127,.95);animation:pulse 1.8s infinite}
+#kaabaBtn.buffering .k-dot{animation:pulse 1s infinite}
+#kaabaBtn.stopped .cube{opacity:.5;filter:saturate(.35)}
+#kaabaBtn.stopped .k-dot{background:#e0654f;box-shadow:0 0 8px rgba(224,101,79,.8)}
+#kaabaBtn.stopped .k-status{color:#cbbfa5}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,212,138,0)}100%{box-shadow:0 0 0 0 rgba(240,212,138,0)}}
+@media(max-width:640px){
+  #kaabaBtn{left:10px;width:54px;min-height:66px}
+  #kaabaBtn .cube{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  #kaabaBtn.playing .k-dot,#kaabaBtn.buffering .k-dot{animation:none}
+}
+
 /* shared bits */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;
   padding:15px 32px;font-weight:700;font-size:1.05rem;transition:.3s;border:1px solid transparent;min-height:54px}
@@ -181,49 +224,14 @@ body[data-program="egypt"] #swipeHint{background:rgba(255,251,240,.8);color:#245
 .panel-hajj .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(240,212,138,.55);
   border-radius:999px;padding:7px 22px;font-size:.95rem;color:#f0d48a;background:rgba(5,13,24,.5);backdrop-filter:blur(6px)}
 .panel-hajj .tag .pulse-dot{width:8px;height:8px;border-radius:50%;background:#f0d48a;animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(240,212,138,0)}100%{box-shadow:0 0 0 0 rgba(240,212,138,0)}}
 .panel-hajj h1{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(5.2rem,19vw,11.5rem);line-height:1.15;margin:14px 0 2px;
   background:linear-gradient(180deg,#fff8e6 8%,#f0d48a 46%,#d4af5f 72%,#9a742f);
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(0,0,0,.65))}
 .panel-hajj .sub{font-family:"Amiri",serif;font-size:clamp(1.3rem,3.6vw,2rem);color:#fff3d9;text-shadow:0 3px 18px rgba(0,0,0,.85)}
 .panel-hajj .agency-line{margin-top:12px;color:#f3e9d2}
 .panel-hajj .agency-line b{color:#f0d48a}
-.tawaf{width:112px;height:112px;margin:24px auto 0;position:relative}
-.tawaf .ring{position:absolute;inset:0;animation:spin 14s linear infinite}
-.tawaf .ring i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9)}
-.tawaf .ring2{inset:16px;animation-duration:22s;animation-direction:reverse}
-.tawaf .ring2 i{width:5px;height:5px;background:#f0d48a}
-.tawaf .kaaba{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:33px;height:33px;
-  background:linear-gradient(160deg,#2a2a2e,#0c0c0e);border-radius:5px;box-shadow:0 8px 22px rgba(0,0,0,.7)}
-.tawaf .kaaba::before{content:"";position:absolute;top:7px;right:0;left:0;height:6px;
-  background:linear-gradient(90deg,#a97e2f,#f0d48a,#a97e2f)}
-@keyframes spin{to{transform:rotate(-360deg)}}
-.sound-btn{margin:22px auto 0;display:inline-flex;width:fit-content;max-width:94vw;align-items:center;justify-content:center;gap:10px;
-  border:1.5px solid rgba(255,243,217,.9);border-radius:999px;padding:13px 30px;min-height:54px;
-  background:linear-gradient(135deg,#f6dd9a,#d4af5f);color:#241703;font-weight:800;font-size:1.05rem;
-  box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 4px rgba(212,175,95,.16);transition:.3s}
-.sound-btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 0 5px rgba(212,175,95,.22)}
-.sound-btn:active{transform:scale(.98)}
-.sound-btn.playing{background:rgba(5,13,24,.72);color:#f0d48a;border-color:rgba(240,212,138,.75);backdrop-filter:blur(8px)}
-.sound-btn .eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
-.sound-btn .eq i{width:3.5px;background:currentColor;border-radius:2px;height:5px}
-.sound-btn.playing .eq i{animation:eq 0.9s ease-in-out infinite}
-.sound-btn.playing .eq i:nth-child(2){animation-delay:.18s}
-.sound-btn.playing .eq i:nth-child(3){animation-delay:.36s}
-.sound-btn.playing .eq i:nth-child(4){animation-delay:.54s}
 #talbiyahPlayer{position:fixed;left:0;bottom:0;width:200px;height:113px;border:0;
   opacity:.01;pointer-events:none;transform:scale(.01);transform-origin:0 100%;z-index:0}
-@keyframes eq{0%,100%{height:5px}50%{height:16px}}
-.touch-hint{margin:20px auto 0;width:fit-content;max-width:92vw;display:flex;align-items:center;gap:11px;
-  border:1.5px solid rgba(240,212,138,.85);border-radius:999px;padding:12px 26px;
-  background:rgba(5,13,24,.72);backdrop-filter:blur(8px);color:#fff3d9;
-  font-size:1.12rem;font-weight:700;line-height:1.5;text-align:center;
-  box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 0 0 rgba(240,212,138,.45);
-  animation:hintPulse 2.1s ease-in-out infinite}
-.touch-hint .hint-dot{width:12px;height:12px;flex:none;border-radius:50%;background:#f0d48a;
-  box-shadow:0 0 14px rgba(240,212,138,.95);animation:pulse 1.6s infinite}
-.touch-hint.gone{display:none}
-@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 .panel-hajj .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center;margin-top:9vh}
 .panel-hajj h2{font-family:"Amiri",serif;font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.35;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .panel-hajj .lead{font-size:1.13rem;color:#fdf3da;text-shadow:0 2px 14px rgba(0,0,0,.8);max-width:34em;margin-top:8px}
@@ -274,9 +282,6 @@ body[data-program="egypt"] #swipeHint{background:rgba(255,251,240,.8);color:#245
   .panel-hajj h1{font-size:4.1rem;margin-top:6px}
   .panel-hajj .sub{font-size:1.14rem}
   .panel-hajj .agency-line{margin-top:6px;font-size:.96rem;line-height:1.65}
-  .tawaf{width:58px;height:58px;margin-top:10px}
-  .touch-hint{margin-top:12px;padding:9px 20px;font-size:1.02rem}
-  .sound-btn{margin-top:12px;padding:11px 22px;font-size:.98rem;max-width:94vw}
   .panel-hajj .grid{margin-top:6vh}
 }
 @media(max-width:880px){
@@ -294,16 +299,6 @@ body[data-program="egypt"] #swipeHint{background:rgba(255,251,240,.8);color:#245
     <h1>مشتاق؟</h1>
     <p class="sub">قلبك سبقك هناك؟ عند الكعبة، وبين الطائفين، وتحت سماء عرفات…</p>
     <p class="agency-line"><b>وكالة الفالوذج للسفر والسياحة</b> — وكالة الأسرة… نمشي معاك خطوة بخطوة، من أول يوم لحد ما ترجع بالسلامة</p>
-    <div class="tawaf" aria-hidden="true">
-      <div class="ring ring-a"></div>
-      <div class="ring ring2 ring-b"></div>
-      <div class="kaaba"></div>
-    </div>
-    <p class="touch-hint"><span class="hint-dot" aria-hidden="true"></span>المس الشاشة وتجيك التلبية</p>
-    <button type="button" id="soundBtn" class="sound-btn" aria-pressed="false">
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span id="soundLabel" class="sound-label">شغّل التلبية… لبيك اللهم لبيك</span>
-    </button>
   </div>
 
   <div class="grid">
@@ -832,6 +827,11 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   </div>
 </div>
 
+<button type="button" id="kaabaBtn" aria-pressed="false" aria-label="تشغيل التلبية" title="تشغيل التلبية">
+  <span class="cube" aria-hidden="true"></span>
+  <span class="k-status"><span class="k-dot" aria-hidden="true"></span><span id="kaabaLabel">التلبية</span></span>
+</button>
+
 <iframe id="talbiyahPlayer" title="تلبية الحج — لبيك اللهم لبيك" src="https://www.youtube.com/embed/alYCpSv4GuY?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;controls=0&amp;loop=1&amp;playlist=alYCpSv4GuY" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
 
 <script>
@@ -857,8 +857,6 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   [cloneEgypt, cloneHajj].forEach(function(c){
     c.setAttribute("aria-hidden","true");
     c.querySelectorAll("a,button").forEach(function(el){ el.setAttribute("tabindex","-1"); });
-    var sb = c.querySelector("#soundBtn"); if(sb) sb.removeAttribute("id");
-    var sl = c.querySelector("#soundLabel"); if(sl) sl.removeAttribute("id");
   });
   track.insertBefore(cloneEgypt, track.firstChild);
   track.appendChild(cloneHajj);
@@ -953,6 +951,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
       drag.dx=dx;
       applyTransform(dx*0.92);
     }
+    scrollStartAudio();  /* أول تمريرة في الحج تشغّل التلبية طوالي */
   });
   function endDrag(){
     if(!drag) return;
@@ -986,19 +985,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   },{threshold:0.12});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
-  /* ---- tawaf rings + golden dust (hajj) ---- */
-  document.querySelectorAll(".tawaf").forEach(function(t){
-    [[".ring-a",26,47],[".ring-b",18,46]].forEach(function(cfg){
-      var ring=t.querySelector(cfg[0]); if(!ring) return;
-      for(var i=0;i<cfg[1];i++){
-        var d=document.createElement("i"), a=(i/cfg[1])*Math.PI*2;
-        d.style.right=(50+Math.cos(a)*cfg[2])+"%";
-        d.style.top=(50+Math.sin(a)*cfg[2])+"%";
-        d.style.opacity=(0.45+0.55*Math.abs(Math.sin(i*2.3))).toFixed(2);
-        ring.appendChild(d);
-      }
-    });
-  });
+  /* ---- golden dust (hajj) ---- */
   if(!reduced){
     document.querySelectorAll(".dust").forEach(function(cv){
       var ctx=cv.getContext("2d"),pts=[],cw=0,ch=0;
@@ -1065,8 +1052,8 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
      played through a visually hidden embed. Mobile browsers only
      let sound start from a real gesture, so the first touch, swipe
      or scroll on the hajj page calls player.playVideo()
-     synchronously inside that handler. The gold button is the
-     immediate fallback and toggles play / silence. Leaving hajj
+     synchronously inside that handler. The small kaaba button on
+     the side is the fallback and toggles play / silence. Leaving hajj
      pauses it; coming back resumes it unless it was silenced.
      The mute choice lives only in memory for this visit. */
   var ytPlayer=null;        /* YT.Player once the IFrame API loads */
@@ -1078,29 +1065,38 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   var userInteracted=false; /* any real gesture anywhere on the site */
   var playerError=false;
   var apiLoading=false;
+  var lastPlayTry=0;        /* throttles scroll/move retries */
+  var retryTimer=null;      /* queued retries while the player loads */
 
   function isPlaying(){ return ytState===1; }
   function isBuffering(){ return ytState===3; }
 
   function setSoundUI(){
     var playing=isPlaying() && !muted;
-    var txt = muted ? "التلبية ساكتة — اضغط ترجع تسمعها"
-      : playing ? "التلبية شغالة… اضغط لو عايز تسكّتها"
-      : (isBuffering() && wantPlay) ? "بنشغّل التلبية… لبيك اللهم لبيك"
-      : playerError ? "ما اشتغلت التلبية اسي — اضغط وحاول تاني"
-      : "شغّل التلبية… لبيك اللهم لبيك";
-    document.querySelectorAll(".sound-btn").forEach(function(b){
-      b.classList.toggle("playing", playing);
-      b.setAttribute("aria-pressed", playing?"true":"false");
-      var l=b.querySelector(".sound-label"); if(l) l.textContent=txt;
-    });
-    /* the touch hint stays until the talbiyah is really playing */
-    document.querySelectorAll(".touch-hint").forEach(function(h){
-      h.classList.toggle("gone", started);
-    });
+    var buffering=isBuffering() && wantPlay && !muted;
+    var btn=document.getElementById("kaabaBtn");
+    var label=document.getElementById("kaabaLabel");
+    if(btn){
+      btn.classList.toggle("playing", playing);
+      btn.classList.toggle("buffering", buffering);
+      btn.classList.toggle("stopped", muted);
+      btn.setAttribute("aria-pressed", playing?"true":"false");
+      var aria = muted ? "التلبية واقفة — اضغط زر الكعبة لتشغيلها"
+        : playing ? "التلبية شغالة — اضغط زر الكعبة لإيقافها"
+        : buffering ? "التلبية بتشتغل اسي — اضغط زر الكعبة لإيقافها"
+        : playerError ? "ما اشتغلت التلبية — اضغط زر الكعبة وحاول تاني"
+        : "تشغيل التلبية — أو مرّر الصفحة وتشتغل طوالي";
+      btn.setAttribute("aria-label", aria);
+      btn.title = playing || buffering ? "إيقاف التلبية" : "تشغيل التلبية";
+      if(label) label.textContent = muted ? "واقفة"
+        : playing ? "شغالة"
+        : buffering ? "لحظة…"
+        : playerError ? "تعذّرت"
+        : "التلبية";
+    }
     document.body.setAttribute("data-talbiyah",
       muted ? "muted" : playing ? "playing" :
-      (isBuffering() && wantPlay) ? "buffering" :
+      buffering ? "buffering" :
       playerError ? "error" : "idle");
   }
 
@@ -1117,11 +1113,31 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     }
   }
 
+  /* If the very first scroll lands before the YouTube player is
+     ready, keep retrying for a couple of seconds so that same
+     تمريرة still brings the talbiyah in without another touch. */
+  function schedulePlayRetries(){
+    if(retryTimer) return;
+    var delays=[350,900,1800], i=0;
+    function step(){
+      retryTimer=null;
+      if(!wantPlay || muted || isPlaying() || progOf(k)!=="hajj") return;
+      playTalbiyah(true);
+      if(i<delays.length && !isPlaying()) retryTimer=setTimeout(step, delays[i++]);
+    }
+    retryTimer=setTimeout(step, delays[i++]);
+  }
+  function clearPlayRetries(){
+    if(retryTimer){ clearTimeout(retryTimer); retryTimer=null; }
+  }
+
   /* THE play call: synchronous, full volume, inside the gesture. */
-  function playTalbiyah(){
+  function playTalbiyah(fromRetry){
     if(muted || progOf(k)!=="hajj") return;
     wantPlay=true;
     playerError=false;
+    lastPlayTry=Date.now();
+    if(!fromRetry) schedulePlayRetries();
     if(isPlaying()){ setSoundUI(); return; }
     try{
       if(ytReady && ytPlayer){
@@ -1140,6 +1156,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
 
   function pauseTalbiyah(){
     wantPlay=false;
+    clearPlayRetries();
     try{
       if(ytReady && ytPlayer) ytPlayer.pauseVideo();
       else postPlayerCommand("pauseVideo");
@@ -1156,7 +1173,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   function onPlayerStateChange(event){
     ytState=event.data;
     if(ytState===1){
-      if(!muted && progOf(k)==="hajj"){ started=true; wantPlay=true; }
+      if(!muted && progOf(k)==="hajj"){ started=true; wantPlay=true; clearPlayRetries(); }
       else { pauseTalbiyah(); return; }  /* never sound outside hajj */
     }
     if(ytState===0 && wantPlay && !muted && progOf(k)==="hajj"){
@@ -1193,14 +1210,14 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   }
   loadYouTubeApi();
 
-  /* Any first touch counts. Taps on the sound button itself are
+  /* Any first touch counts. Taps on the kaaba button itself are
      left to its own toggle, so pointerup there cannot restart the
      sound a moment before the click silences it. A gesture in
      another program is remembered, so swiping or tapping into
      hajj afterwards starts the talbiyah with that same gesture
      (the document handler runs after the navigation handler). */
   function maybeStartAudio(e){
-    if(e && e.target && e.target.closest && e.target.closest(".sound-btn")) return;
+    if(e && e.target && e.target.closest && e.target.closest("#kaabaBtn")) return;
     userInteracted=true;
     if(muted) return;
     if(progOf(k)==="hajj") playTalbiyah();
@@ -1208,12 +1225,9 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   /* Scrolling inside hajj tries too (the first تمريرة); if the
      browser refuses without a touch, the hint stays up and the
      finger lifting — a real gesture — starts it. */
-  var lastScrollTry=0;
   function scrollStartAudio(){
     if(muted || progOf(k)!=="hajj" || isPlaying()) return;
-    var now=Date.now();
-    if(now-lastScrollTry<900) return;
-    lastScrollTry=now;
+    if(Date.now()-lastPlayTry<600) return;
     playTalbiyah();
   }
   function onProgramChange(prog){
@@ -1223,19 +1237,17 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     else if(isPlaying() || isBuffering() || wantPlay) pauseTalbiyah();
     setSoundUI();
   }
-  document.querySelectorAll(".sound-btn").forEach(function(b){
-    b.addEventListener("click", function(e){
-      e.stopPropagation();
-      userInteracted=true;
-      if(!muted && (isPlaying() || isBuffering())){
-        muted=true;
-        pauseTalbiyah();
-      }else{
-        muted=false;
-        playTalbiyah();   /* synchronous inside the click */
-      }
-      setSoundUI();
-    });
+  document.getElementById("kaabaBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    userInteracted=true;
+    if(!muted && (isPlaying() || isBuffering() || wantPlay)){
+      muted=true;
+      pauseTalbiyah();
+    }else{
+      muted=false;
+      playTalbiyah();   /* synchronous inside the click */
+    }
+    setSoundUI();
   });
   /* touchend / pointerup / click are the gestures iOS and the
      WhatsApp browser accept; pointerdown / touchstart cover
@@ -1252,8 +1264,8 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   track.classList.remove("anim");
   applyTransform(0);
   syncUI();
-  /* No sound on load: the hint stays up until the first touch,
-     swipe or scroll on hajj starts the talbiyah. */
+  /* No sound on load: the first touch, swipe or scroll on hajj
+     starts the talbiyah; the kaaba button on the side stops it. */
 })();
 </script>
 </body>
