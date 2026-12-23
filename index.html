@@ -198,6 +198,70 @@ body:not([data-program="hajj"]) #kaabaBtn{opacity:0;pointer-events:none;transfor
 .mini-calc .who{font-size:.92rem;opacity:.85}
 .calc-total-line{font-size:1.02rem;margin-bottom:16px}
 .calc-total-line b{font-size:1.3rem}
+
+/* ============ small ask form (question / suggestion -> WhatsApp) ============ */
+.ask-form{max-width:640px;margin:8vh auto 0;border-radius:28px;padding:clamp(26px,5vw,40px) clamp(20px,5vw,38px);
+  text-align:center;position:relative;overflow:hidden}
+.ask-form h2{font-family:"Amiri",serif;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.45}
+.ask-form .ask-sub{margin:4px auto 22px;font-size:1rem;max-width:30em}
+.ask-form .fields{display:grid;gap:13px;text-align:start}
+.ask-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ask-form label{display:block;font-weight:700;font-size:.94rem;margin-bottom:6px}
+.ask-form input,.ask-form textarea{width:100%;font-family:inherit;font-size:1rem;line-height:1.6;scroll-margin-top:96px;
+  border-radius:15px;padding:13px 16px;outline:none;transition:border-color .25s,box-shadow .25s;resize:vertical}
+.ask-form textarea{min-height:104px}
+.ask-form input[type="tel"]{direction:ltr;text-align:right}
+.ask-form .ask-err{display:none;margin-top:14px;font-weight:600;font-size:.96rem;border-radius:13px;padding:10px 16px}
+.ask-form .ask-err.show{display:block}
+.ask-form .ask-ok{display:none;margin-top:14px;font-weight:600;font-size:.96rem}
+.ask-form .ask-ok.show{display:block}
+.ask-form .btn{width:100%;margin-top:20px}
+.ask-form .ask-note{margin-top:12px;font-size:.88rem;opacity:.85}
+.ask-form [aria-invalid="true"]{border-color:#e0654f!important;box-shadow:0 0 0 3px rgba(224,101,79,.28)!important}
+@media(max-width:560px){.ask-form .row2{grid-template-columns:1fr}}
+@media(max-width:640px){.panel-hajj .ask-form{margin-inline-end:58px}}
+/* hajj theme */
+.panel-hajj .ask-form{background:linear-gradient(165deg,rgba(10,26,44,.92),rgba(6,16,28,.95));
+  border:1px solid rgba(212,175,95,.5);box-shadow:0 30px 70px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.panel-hajj .ask-form::before{content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,transparent,#d4af5f,transparent)}
+.panel-hajj .ask-form h2{color:#f0d48a}
+.panel-hajj .ask-form .ask-sub{color:#f3e9d2}
+.panel-hajj .ask-form label{color:#f3e9d2}
+.panel-hajj .ask-form input,.panel-hajj .ask-form textarea{background:rgba(255,255,255,.06);
+  border:1px solid rgba(212,175,95,.45);color:#fff8e8}
+.panel-hajj .ask-form input::placeholder,.panel-hajj .ask-form textarea::placeholder{color:rgba(243,233,210,.5)}
+.panel-hajj .ask-form input:focus,.panel-hajj .ask-form textarea:focus{border-color:#f0d48a;box-shadow:0 0 0 3px rgba(212,175,95,.3)}
+.panel-hajj .ask-form .ask-err{background:rgba(224,101,79,.16);color:#ffc4b3;border:1px solid rgba(224,101,79,.5)}
+.panel-hajj .ask-form .ask-ok{color:#a9f0c9}
+/* umrah theme */
+.panel-umrah .ask-form{background:linear-gradient(170deg,rgba(14,92,70,.5),rgba(4,38,28,.92));
+  border:1.5px solid rgba(120,230,180,.5);box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.panel-umrah .ask-form::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,transparent,#3ecf8e,#f0d48a,transparent)}
+.panel-umrah .ask-form h2{color:#a9f0c9}
+.panel-umrah .ask-form .ask-sub{color:#d8f7e6}
+.panel-umrah .ask-form label{color:#e2f7ea}
+.panel-umrah .ask-form input,.panel-umrah .ask-form textarea{background:rgba(255,255,255,.06);
+  border:1px solid rgba(120,230,180,.45);color:#eafff2}
+.panel-umrah .ask-form input::placeholder,.panel-umrah .ask-form textarea::placeholder{color:rgba(216,247,230,.5)}
+.panel-umrah .ask-form input:focus,.panel-umrah .ask-form textarea:focus{border-color:#7fe3b2;box-shadow:0 0 0 3px rgba(62,207,142,.3)}
+.panel-umrah .ask-form .ask-err{background:rgba(224,101,79,.16);color:#ffc4b3;border:1px solid rgba(224,101,79,.5)}
+.panel-umrah .ask-form .ask-ok{color:#a9f0c9}
+/* egypt theme */
+.panel-egypt .ask-form{background:rgba(255,253,244,.92);border:1.5px solid rgba(11,94,99,.3);
+  box-shadow:0 30px 70px rgba(122,74,30,.25);backdrop-filter:blur(4px)}
+.panel-egypt .ask-form::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,transparent,#14b8c4,#ffc94d,transparent)}
+.panel-egypt .ask-form h2{font-family:"Marhey",cursive;color:#0b5e63}
+.panel-egypt .ask-form .ask-sub{color:#5a4a2a}
+.panel-egypt .ask-form label{color:#24555a}
+.panel-egypt .ask-form input,.panel-egypt .ask-form textarea{background:#fffdf4;
+  border:1.5px solid rgba(11,94,99,.35);color:#173a3a}
+.panel-egypt .ask-form input::placeholder,.panel-egypt .ask-form textarea::placeholder{color:rgba(90,74,42,.55)}
+.panel-egypt .ask-form input:focus,.panel-egypt .ask-form textarea:focus{border-color:#14b8c4;box-shadow:0 0 0 3px rgba(20,184,196,.28)}
+.panel-egypt .ask-form .ask-err{background:#fdeee9;color:#b3402e;border:1px solid rgba(179,64,46,.45)}
+.panel-egypt .ask-form .ask-ok{color:#128c4a}
 </style>
 </head>
 <body data-program="hajj">
@@ -352,6 +416,32 @@ body:not([data-program="hajj"]) #kaabaBtn{opacity:0;pointer-events:none;transfor
       أهديهم الحج… كلّمنا واتساب
     </a>
   </div>
+
+
+  <form class="ask-form reveal" data-ask-form data-program-label="برنامج الحج 1448هـ" novalidate>
+    <h2>عندك سؤال ولا اقتراح؟</h2>
+    <p class="ask-sub">اكتب لينا هنا بكل حب، ونحن بنتواصل معاك على الواتساب ونرد عليك بنفسنا</p>
+    <div class="fields">
+      <div class="row2">
+        <div>
+          <label for="ask-hajj-name">اسمك</label>
+          <input id="ask-hajj-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
+        </div>
+        <div>
+          <label for="ask-hajj-phone">رقم الواتساب</label>
+          <input id="ask-hajj-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+249 ...">
+        </div>
+      </div>
+      <div>
+        <label for="ask-hajj-msg">سؤالك أو اقتراحك</label>
+        <textarea id="ask-hajj-msg" name="message" rows="3" placeholder="اكتب سؤالك أو اقتراحك هنا…"></textarea>
+      </div>
+    </div>
+    <p class="ask-err" role="alert"></p>
+    <p class="ask-ok" role="status"></p>
+    <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23.4l5.6-1.5A11.8 11.8 0 1 0 12 .2"/></svg> أرسل لينا في الواتساب</button>
+    <p class="ask-note">حتتفتح ليك رسالة جاهزة في الواتساب، بس اضغط «إرسال» ونحن بنتواصل معاك</p>
+  </form>
 
   <div class="phones">
     <div class="phone-chip"><small>واتساب… كلّمنا في أي وقت</small><b>+20 107 052 5488</b></div>
@@ -545,6 +635,32 @@ body:not([data-program="hajj"]) #kaabaBtn{opacity:0;pointer-events:none;transfor
       كلّمنا ونرتّب هديتهم سوا
     </a>
   </div>
+
+
+  <form class="ask-form reveal" data-ask-form data-program-label="برنامج العمرة" novalidate>
+    <h2>عندك سؤال ولا اقتراح؟</h2>
+    <p class="ask-sub">اكتب لينا هنا بكل حب، ونحن بنتواصل معاك على الواتساب ونرد عليك بنفسنا</p>
+    <div class="fields">
+      <div class="row2">
+        <div>
+          <label for="ask-umrah-name">اسمك</label>
+          <input id="ask-umrah-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
+        </div>
+        <div>
+          <label for="ask-umrah-phone">رقم الواتساب</label>
+          <input id="ask-umrah-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+249 ...">
+        </div>
+      </div>
+      <div>
+        <label for="ask-umrah-msg">سؤالك أو اقتراحك</label>
+        <textarea id="ask-umrah-msg" name="message" rows="3" placeholder="اكتب سؤالك أو اقتراحك هنا…"></textarea>
+      </div>
+    </div>
+    <p class="ask-err" role="alert"></p>
+    <p class="ask-ok" role="status"></p>
+    <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23.4l5.6-1.5A11.8 11.8 0 1 0 12 .2"/></svg> أرسل لينا في الواتساب</button>
+    <p class="ask-note">حتتفتح ليك رسالة جاهزة في الواتساب، بس اضغط «إرسال» ونحن بنتواصل معاك</p>
+  </form>
 
   <div class="phones">
     <div class="phone-chip"><small>واتساب… كلّمنا في أي وقت</small><b>+20 107 052 5488</b></div>
@@ -753,6 +869,32 @@ body:not([data-program="hajj"]) #kaabaBtn{opacity:0;pointer-events:none;transfor
     <div class="step reveal d2"><div class="n">٣</div><b>سافر خلال 3 شهور</b><span>موافقتك بتسمح ليك بالدخول خلال ثلاثة شهور من الإصدار… يلا على مصر</span></div>
   </div>
 
+
+  <form class="ask-form reveal" data-ask-form data-program-label="مصر — الموافقات الأمنية" novalidate>
+    <h2>عندك سؤال ولا اقتراح؟</h2>
+    <p class="ask-sub">اكتب لينا هنا بكل حب، ونحن بنتواصل معاك على الواتساب ونرد عليك بنفسنا</p>
+    <div class="fields">
+      <div class="row2">
+        <div>
+          <label for="ask-egypt-name">اسمك</label>
+          <input id="ask-egypt-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
+        </div>
+        <div>
+          <label for="ask-egypt-phone">رقم الواتساب</label>
+          <input id="ask-egypt-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+249 ...">
+        </div>
+      </div>
+      <div>
+        <label for="ask-egypt-msg">سؤالك أو اقتراحك</label>
+        <textarea id="ask-egypt-msg" name="message" rows="3" placeholder="اكتب سؤالك أو اقتراحك هنا…"></textarea>
+      </div>
+    </div>
+    <p class="ask-err" role="alert"></p>
+    <p class="ask-ok" role="status"></p>
+    <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23.4l5.6-1.5A11.8 11.8 0 1 0 12 .2"/></svg> أرسل لينا في الواتساب</button>
+    <p class="ask-note">حتتفتح ليك رسالة جاهزة في الواتساب، بس اضغط «إرسال» ونحن بنتواصل معاك</p>
+  </form>
+
   <div class="phones">
     <div class="phone-chip"><small>واتساب… كلّمنا في أي وقت</small><b>+20 107 052 5488</b></div>
     <div class="phone-chip"><small>رقمنا السوداني</small><b>+249 912 810 336</b></div>
@@ -856,7 +998,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
   var cloneHajj  = panels.hajj.cloneNode(true);
   [cloneEgypt, cloneHajj].forEach(function(c){
     c.setAttribute("aria-hidden","true");
-    c.querySelectorAll("a,button").forEach(function(el){ el.setAttribute("tabindex","-1"); });
+    c.querySelectorAll("a,button,input,textarea,select").forEach(function(el){ el.setAttribute("tabindex","-1"); });
   });
   track.insertBefore(cloneEgypt, track.firstChild);
   track.appendChild(cloneHajj);
@@ -925,6 +1067,8 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     el.addEventListener("click", function(){ goProgram(el.getAttribute("data-go")); });
   });
   document.addEventListener("keydown", function(e){
+    var t=e.target;
+    if(t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA" || t.tagName==="SELECT" || t.isContentEditable)) return;
     if(e.key==="ArrowRight") next();       /* يمين = البرنامج البعده */
     else if(e.key==="ArrowLeft") prev();   /* شمال = البرنامج القبله */
   });
@@ -1045,6 +1189,60 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
     card.querySelector(".plus").addEventListener("click",function(){ if(count<30)count++; render(); });
     card.querySelector(".minus").addEventListener("click",function(){ if(count>1)count--; render(); });
     render();
+  });
+
+
+  /* ---- ask form: question / suggestion -> ready WhatsApp message ---- */
+  document.querySelectorAll("[data-ask-form]").forEach(function(form){
+    var nameEl=form.querySelector('[name="name"]'),
+        phoneEl=form.querySelector('[name="phone"]'),
+        msgEl=form.querySelector('[name="message"]'),
+        errEl=form.querySelector(".ask-err"),
+        okEl=form.querySelector(".ask-ok");
+    /* a finger writing in the form must not swipe the carousel */
+    form.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+    [nameEl,phoneEl,msgEl].forEach(function(el){
+      el.addEventListener("input", function(){
+        el.removeAttribute("aria-invalid");
+        errEl.classList.remove("show"); errEl.textContent="";
+      });
+    });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name=nameEl.value.trim(), phone=phoneEl.value.trim(), msg=msgEl.value.trim();
+      var missing=[];
+      if(!name) missing.push([nameEl,"اسمك"]);
+      if(!phone) missing.push([phoneEl,"رقم الواتساب"]);
+      if(!msg) missing.push([msgEl,"سؤالك أو اقتراحك"]);
+      okEl.classList.remove("show"); okEl.textContent="";
+      if(missing.length){
+        missing.forEach(function(m){ m[0].setAttribute("aria-invalid","true"); });
+        errEl.textContent="يا هلا بيك 🤍 بس كمّل لينا: "+
+          missing.map(function(m){ return m[1]; }).join(" و")+
+          "، عشان نعرف نتواصل معاك ونرد عليك.";
+        errEl.classList.add("show");
+        missing[0][0].focus();
+        return;
+      }
+      if(phone.replace(/\D/g,"").length<7){
+        phoneEl.setAttribute("aria-invalid","true");
+        errEl.textContent="رقم الواتساب شكلو ناقص شوية 🤍 اكتبو كامل بمفتاح الدولة، مثال +249…، عشان نصل ليك.";
+        errEl.classList.add("show");
+        phoneEl.focus();
+        return;
+      }
+      var text="السلام عليكم ورحمة الله، أنا "+name+" 🌿\n"+
+        "كنت بتصفح "+form.getAttribute("data-program-label")+
+        " في موقع وكالة الفالوذج للسفر والسياحة، وعندي سؤال / اقتراح:\n\n"+
+        msg+"\n\n"+
+        "رقم الواتساب بتاعي: "+phone+"\n"+
+        "منتظر ردكم، شكرًا ليكم 🤍";
+      var url="https://wa.me/201070525488?text="+encodeURIComponent(text);
+      var opened=window.open(url,"_blank");
+      if(!opened) window.location.href=url;
+      okEl.textContent="جهّزنا رسالتك يا "+name+" 🤍 اضغط «إرسال» في الواتساب، ونحن بنتواصل معاك قريب إن شاء الله.";
+      okEl.classList.add("show");
+    });
   });
 
   /* ---- talbiyah (YouTube) ----
@@ -1217,7 +1415,7 @@ body[data-program="egypt"] .brand .mark .lg-star{fill:#e08a3c}
      hajj afterwards starts the talbiyah with that same gesture
      (the document handler runs after the navigation handler). */
   function maybeStartAudio(e){
-    if(e && e.target && e.target.closest && e.target.closest("#kaabaBtn")) return;
+    if(e && e.target && e.target.closest && (e.target.closest("#kaabaBtn") || e.target.closest("[data-ask-form]"))) return;
     userInteracted=true;
     if(muted) return;
     if(progOf(k)==="hajj") playTalbiyah();
